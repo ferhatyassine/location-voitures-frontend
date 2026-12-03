@@ -1,11 +1,49 @@
-<script setup></script>
+<script setup>
+import { RouterLink, RouterView } from "vue-router";
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <RouterLink class="navbar-brand fw-bold" to="/">LocAuto</RouterLink>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuPrincipal"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+          aria-label="Ouvrir le menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <RouterLink class="nav-link" to="/">Accueil</RouterLink>
+            </li>
+          </ul>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-light" type="button">
+              Connexion
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <RouterView />
+
+  <footer class="bg-dark text-light py-4 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span class="fw-bold">LocAuto</span>
+      <span>Projet de conception web — La Cité</span>
+    </div>
+  </footer>
 </template>
 
 <style scoped></style>
