@@ -31,6 +31,27 @@ const router = createRouter({
       name: "agence-details",
       component: () => import("@/components/agences/AgenceDetails.vue"),
     },
+    // Locations (Yassine)
+    {
+      path: "/locations",
+      name: "location-list",
+      component: () => import("@/components/locations/LocationList.vue"),
+    },
+    {
+      path: "/locations/ajouter",
+      name: "add-location",
+      component: () => import("@/components/locations/AddLocation.vue"),
+    },
+    {
+      path: "/locations/:id/edit",
+      name: "update-location",
+      component: () => import("@/components/locations/UpdateLocation.vue"),
+    },
+    {
+      path: "/locations/:id/details",
+      name: "location-details",
+      component: () => import("@/components/locations/LocationDetails.vue"),
+    },
   ],
 });
 
