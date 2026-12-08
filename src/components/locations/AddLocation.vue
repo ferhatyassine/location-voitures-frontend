@@ -14,14 +14,19 @@
 import { ref } from "vue";
 import { useRouter, RouterLink } from "vue-router";
 import useLocations from "../../services/LocationServices";
+import { useUserStore } from "../../stores/userStore";
 import LocationForm from "./LocationForm.vue";
+import { validerLocation } from "../../services/validations";
 
 const { addLocation } = useLocations();
 const router = useRouter();
+const userStore = useUserStore();
+// un client reserve pour lui-meme : son id est mis automatiquement
+const estPersonnel = ["admin", "employe"].includes(userStore.role);
 const location = ref({
   numero_contrat: "",
   statut: "reservee",
-  userId: "",
+  userId: estPersonnel ? "" : userStore.user?.id,
   voitureId: "",
   agenceRetraitId: "",
   agenceRetourId: "",
@@ -43,6 +48,10 @@ const sansChampsVides = (objet) =>
 function submit() {
   erreurs.value = [];
   message.value = "";
+  // 1) validation cote client
+  erreurs.value = validerLocation(location.value);
+  if (erreurs.value.length) return;
+  // 2) envoi a l'API
   addLocation(sansChampsVides(location.value))
     .then(() => {
       router.push("/locations");

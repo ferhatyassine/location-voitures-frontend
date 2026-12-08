@@ -55,6 +55,7 @@
 import { ref } from "vue";
 import { useRouter, RouterLink } from "vue-router";
 import useAgences from "../../services/AgenceServices";
+import { validerAgence } from "../../services/validations";
 
 const { addAgence } = useAgences();
 const router = useRouter();
@@ -67,7 +68,7 @@ const agence = ref({
   heure_ouverture: "",
   heure_fermeture: "",
 });
-const erreurs = ref([]); // erreurs de validation renvoyees par l'API
+const erreurs = ref([]); // erreurs de validation (cote client ou renvoyees par l'API)
 const message = ref("");
 
 // le champ a-t-il une erreur ?
@@ -78,6 +79,10 @@ const errorMessage = (champ) => erreurs.value.find((e) => e.path === champ)?.msg
 function submit() {
   erreurs.value = [];
   message.value = "";
+  // 1) validation cote client : on n'appelle pas l'API si le formulaire est invalide
+  erreurs.value = validerAgence(agence.value);
+  if (erreurs.value.length) return;
+  // 2) envoi a l'API (elle peut encore renvoyer ses propres erreurs)
   addAgence(agence.value)
     .then(() => {
       router.push("/agences");
