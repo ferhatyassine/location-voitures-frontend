@@ -4,7 +4,7 @@
       class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"
     >
       <h1 class="h2 mb-0">Liste des agences</h1>
-      <RouterLink to="/agences/ajouter" class="btn btn-warning"
+      <RouterLink v-if="estAdmin" to="/agences/ajouter" class="btn btn-warning"
         >+ Ajouter une agence</RouterLink
       >
     </div>
@@ -44,12 +44,14 @@
             <td>
               <div class="d-flex flex-wrap gap-1">
                 <button
+                  v-if="estAdmin"
                   @click="goToUpdate(agence.id)"
                   class="btn btn-primary btn-sm"
                 >
                   Modifier
                 </button>
                 <button
+                  v-if="estAdmin"
                   @click="removeAgence(agence.id)"
                   class="btn btn-danger btn-sm"
                 >
@@ -102,9 +104,10 @@
 </template>
 
 <script setup>
-import { ref, onBeforeMount } from "vue";
+import { ref, computed, onBeforeMount } from "vue";
 import { useRouter, RouterLink } from "vue-router";
 import useAgences from "../../services/AgenceServices";
+import { useUserStore } from "../../stores/userStore";
 
 const { getAllAgences, deleteAgence } = useAgences();
 const agences = ref([]);
@@ -113,6 +116,10 @@ const totalPages = ref(1);
 const total = ref(0);
 const message = ref("");
 const router = useRouter();
+
+// seul l'admin peut ajouter, modifier et supprimer une agence
+const userStore = useUserStore();
+const estAdmin = computed(() => userStore.role === "admin");
 
 // l'API enregistre un chemin relatif (uploads/...) : on ajoute l'adresse du serveur
 const urlImage = (chemin) =>

@@ -36,20 +36,23 @@
             <p class="mb-0">{{ location.montant_total }} $ (frais de retard : {{ location.frais_retard ?? 0 }} $)</p>
           </div>
         </div>
-        <button @click="router.push(`/locations/${location.id}/edit`)" class="btn btn-primary mt-4">Modifier</button>
+        <button v-if="estPersonnel" @click="router.push(`/locations/${location.id}/edit`)" class="btn btn-primary mt-4">Modifier</button>
       </div>
     </div>
   </main>
 </template>
 
 <script setup>
-import { ref, onBeforeMount } from "vue";
+import { ref, computed, onBeforeMount } from "vue";
 import { useRoute, useRouter, RouterLink } from "vue-router";
 import useLocations from "../../services/LocationServices";
+import { useUserStore } from "../../stores/userStore";
 
 const { getLocationById } = useLocations();
 const route = useRoute();
 const router = useRouter();
+const userStore = useUserStore();
+const estPersonnel = computed(() => ["admin", "employe"].includes(userStore.role));
 const location = ref(null);
 const message = ref("");
 

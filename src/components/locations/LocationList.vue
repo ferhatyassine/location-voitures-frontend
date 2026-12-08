@@ -33,7 +33,7 @@
             <td>
               <div class="d-flex flex-wrap gap-1">
                 <button @click="goToUpdate(location.id)" class="btn btn-primary btn-sm">Modifier</button>
-                <button @click="removeLocation(location.id)" class="btn btn-danger btn-sm">Supprimer</button>
+                <button v-if="estAdmin" @click="removeLocation(location.id)" class="btn btn-danger btn-sm">Supprimer</button>
                 <button @click="goToDetails(location.id)" class="btn btn-info btn-sm">Voir</button>
               </div>
             </td>
@@ -56,11 +56,15 @@
 </template>
 
 <script setup>
-import { ref, onBeforeMount } from "vue";
+import { ref, computed, onBeforeMount } from "vue";
 import { useRouter, RouterLink } from "vue-router";
 import useLocations from "../../services/LocationServices";
+import { useUserStore } from "../../stores/userStore";
 
 const { getAllLocations, deleteLocation } = useLocations();
+// l'employe peut modifier, mais seul l'admin peut supprimer (comme dans l'API)
+const userStore = useUserStore();
+const estAdmin = computed(() => userStore.role === "admin");
 const locations = ref([]);
 const page = ref(1);
 const totalPages = ref(1);

@@ -7,7 +7,7 @@
     <div v-if="agence" class="card">
       <div class="row g-0">
         <div class="col-12 col-md-5">
-          <img v-if="agence.image" :src="urlImage(agence.image)" :alt="agence.nom" class="img-fluid h-100 object-fit-cover rounded-start" crossorigin="anonymous" />
+          <img v-if="agence.image" :src="urlImage(agence.image)" :alt="agence.nom" class="img-fluid w-100 h-100 object-fit-cover rounded-start" crossorigin="anonymous" />
           <div v-else class="bg-light h-100 d-flex align-items-center justify-content-center p-5 text-secondary">Aucune image</div>
         </div>
         <div class="col-12 col-md-7">
@@ -19,7 +19,7 @@
               <li><strong>Téléphone :</strong> {{ agence.telephone || "—" }}</li>
               <li><strong>Horaires :</strong> {{ agence.heure_ouverture?.slice(0, 5) }} – {{ agence.heure_fermeture?.slice(0, 5) }}</li>
             </ul>
-            <button @click="router.push(`/agences/${agence.id}/edit`)" class="btn btn-primary">Modifier</button>
+            <button v-if="estAdmin" @click="router.push(`/agences/${agence.id}/edit`)" class="btn btn-primary">Modifier</button>
           </div>
         </div>
       </div>
@@ -28,13 +28,16 @@
 </template>
 
 <script setup>
-import { ref, onBeforeMount } from "vue";
+import { ref, computed, onBeforeMount } from "vue";
 import { useRoute, useRouter, RouterLink } from "vue-router";
 import useAgences from "../../services/AgenceServices";
+import { useUserStore } from "../../stores/userStore";
 
 const { getAgenceById } = useAgences();
 const route = useRoute();
 const router = useRouter();
+const userStore = useUserStore();
+const estAdmin = computed(() => userStore.role === "admin");
 const agence = ref(null);
 const message = ref("");
 
