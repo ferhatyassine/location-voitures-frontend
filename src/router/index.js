@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "../views/HomeView.vue";
 import AgenceList from "@/components/agences/AgenceList.vue";
-
+import { useUserStore } from "../stores/userStore";
+ 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -10,7 +11,13 @@ const router = createRouter({
       name: "home",
       component: HomeView,
     },
-    // Agences (Yassine)
+    // Connexion (Delon)
+    {
+      path: "/connexion",
+      name: "connexion",
+      component: () => import("@/views/LoginView.vue"),
+    },
+    // Agences (Yassine) : lecture publique, écriture admin
     {
       path: "/agences",
       name: "agence-list",
@@ -20,39 +27,57 @@ const router = createRouter({
       path: "/agences/ajouter",
       name: "add-agence",
       component: () => import("@/components/agences/AddAgence.vue"),
+      meta: { roles: ["admin"] },
     },
     {
       path: "/agences/:id/edit",
       name: "update-agence",
       component: () => import("@/components/agences/UpdateAgence.vue"),
+      meta: { roles: ["admin"] },
     },
     {
       path: "/agences/:id/details",
       name: "agence-details",
       component: () => import("@/components/agences/AgenceDetails.vue"),
     },
-    // Locations (Yassine)
+    // Locations (Yassine) : toutes protégées
     {
       path: "/locations",
       name: "location-list",
       component: () => import("@/components/locations/LocationList.vue"),
+      meta: { roles: ["admin", "employe"] },
     },
     {
       path: "/locations/ajouter",
       name: "add-location",
       component: () => import("@/components/locations/AddLocation.vue"),
+      meta: { connecte: true },
     },
     {
       path: "/locations/:id/edit",
       name: "update-location",
       component: () => import("@/components/locations/UpdateLocation.vue"),
+      meta: { roles: ["admin", "employe"] },
     },
     {
       path: "/locations/:id/details",
       name: "location-details",
       component: () => import("@/components/locations/LocationDetails.vue"),
+      meta: { connecte: true },
     },
   ],
 });
-
+ 
+// garde : vérifie la connexion et le rôle avant d'ouvrir une page
+router.beforeEach((to) => {
+  const userStore = useUserStore();
+  const besoinConnexion = to.meta.connecte || to.meta.roles;
+  if (besoinConnexion && !userStore.estConnecte) {
+    return { name: "connexion", query: { redirect: to.fullPath } };
+  }
+  if (to.meta.roles && !to.meta.roles.includes(userStore.role)) {
+    return { name: "home" }; // connecté mais rôle non autorisé
+  }
+});
+ 
 export default router;
