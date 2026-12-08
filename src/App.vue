@@ -25,6 +25,12 @@ import { RouterLink, RouterView } from "vue-router";
             <li class="nav-item">
               <RouterLink class="nav-link" to="/">Accueil</RouterLink>
             </li>
+            <li class="nav-item">
+              <RouterLink class="nav-link" to="/agences">Agences</RouterLink>
+            </li>
+            <li class="nav-item">
+              <RouterLink class="nav-link" to="/locations">Locations</RouterLink>
+            </li>
           </ul>
           <div class="d-flex gap-2">
             <button class="btn btn-outline-light" type="button">
