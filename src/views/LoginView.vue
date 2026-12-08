@@ -16,13 +16,16 @@
 <div class="invalid-feedback">{{ erreurs.mdp }}</div>
 </div>
 <button type="submit" class="btn btn-warning w-100">Se connecter</button>
+<RouterLink class="btn btn-outline-secondary w-100 mt-2" to="/inscription">
+S'inscrire
+</RouterLink>
 </form>
 </main>
 </template>
  
 <script setup>
 import { ref } from "vue";
-import { useRouter, useRoute } from "vue-router";
+import { RouterLink, useRouter, useRoute } from "vue-router";
 import { useUserStore } from "../stores/userStore";
  
 const userStore = useUserStore();

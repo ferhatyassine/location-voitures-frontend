@@ -17,6 +17,11 @@ const router = createRouter({
       name: "connexion",
       component: () => import("@/views/LoginView.vue"),
     },
+    {
+      path: "/inscription",
+      name: "inscription",
+      component: () => import("@/views/RegisterView.vue"),
+    },
     // Agences (Yassine) : lecture publique, écriture admin
     {
       path: "/agences",
