@@ -12,16 +12,22 @@
 
 <script setup>
 import { ref } from "vue";
-import { useRouter, RouterLink } from "vue-router";
+import { useRoute, useRouter, RouterLink } from "vue-router";
 import useLocations from "../../services/LocationServices";
+import { useUserStore } from "../../stores/userStore";
 import LocationForm from "./LocationForm.vue";
+import { validerLocation } from "../../services/validations";
 
 const { addLocation } = useLocations();
+const route = useRoute();
 const router = useRouter();
+const userStore = useUserStore();
+// un client reserve pour lui-meme : son id est mis automatiquement
+const estPersonnel = ["admin", "employe"].includes(userStore.role);
 const location = ref({
   numero_contrat: "",
   statut: "reservee",
-  userId: "",
+  userId: estPersonnel ? "" : userStore.user?.id,
   voitureId: "",
   agenceRetraitId: "",
   agenceRetourId: "",
@@ -33,6 +39,15 @@ const location = ref({
   montant_total: "",
   frais_retard: "",
 });
+// venant de la recherche de l'accueil : /locations/ajouter?agence=1&retrait=2026-12-20&retour=2026-12-23
+// (meme agence pour le retrait et le retour ; heure par defaut : 10 h)
+if (route.query.agence) {
+  location.value.agenceRetraitId = Number(route.query.agence);
+  location.value.agenceRetourId = Number(route.query.agence);
+}
+if (route.query.retrait) location.value.date_retrait = `${route.query.retrait}T10:00`;
+if (route.query.retour) location.value.date_retour_prevue = `${route.query.retour}T10:00`;
+
 const erreurs = ref([]);
 const message = ref("");
 
@@ -43,6 +58,10 @@ const sansChampsVides = (objet) =>
 function submit() {
   erreurs.value = [];
   message.value = "";
+  // 1) validation cote client
+  erreurs.value = validerLocation(location.value);
+  if (erreurs.value.length) return;
+  // 2) envoi a l'API
   addLocation(sansChampsVides(location.value))
     .then(() => {
       router.push("/locations");

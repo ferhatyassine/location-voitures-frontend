@@ -1,5 +1,6 @@
 <template>
-  <form @submit.prevent="emit('submit')" class="card p-4">
+  <!-- novalidate : nos propres messages remplacent les bulles du navigateur -->
+  <form @submit.prevent="emit('submit')" class="card p-4" novalidate>
     <div class="row g-3">
       <div class="col-12 col-md-6">
         <label class="form-label" for="numero_contrat">Numéro de contrat *</label>
@@ -19,7 +20,9 @@
 
       <div class="col-12 col-md-6">
         <label class="form-label" for="userId">Client *</label>
-        <select v-if="clients.length" id="userId" class="form-select" :class="{ 'is-invalid': error('userId') }" v-model="location.userId">
+        <!-- un client connecte reserve pour lui-meme : pas de choix -->
+        <input v-if="!estPersonnel" id="userId" type="text" class="form-control" :value="nomClient" disabled />
+        <select v-else-if="clients.length" id="userId" class="form-select" :class="{ 'is-invalid': error('userId') }" v-model="location.userId">
           <option value="">Choisir un client</option>
           <option v-for="client in clients" :key="client.id" :value="client.id">{{ client.prenom }} {{ client.nom }} ({{ client.email }})</option>
         </select>
@@ -98,9 +101,10 @@
 </template>
 
 <script setup>
-import { ref, onBeforeMount } from "vue";
+import { ref, computed, onBeforeMount } from "vue";
 import { RouterLink } from "vue-router";
 import http from "../../services/http";
+import { useUserStore } from "../../stores/userStore";
 
 // le formulaire est partage par AddLocation et UpdateLocation
 const props = defineProps({
@@ -114,6 +118,10 @@ const voitures = ref([]);
 const agences = ref([]);
 const clients = ref([]);
 
+const userStore = useUserStore();
+const estPersonnel = computed(() => ["admin", "employe"].includes(userStore.role));
+const nomClient = computed(() => `${userStore.user?.prenom || ""} ${userStore.user?.nom || ""} (vous)`);
+
 const error = (champ) => props.erreurs.some((e) => e.path === champ);
 const errorMessage = (champ) => props.erreurs.find((e) => e.path === champ)?.msg;
 
@@ -121,6 +129,7 @@ const errorMessage = (champ) => props.erreurs.find((e) => e.path === champ)?.msg
 onBeforeMount(() => {
   http.get("/voitures?page=1&limit=100").then((r) => (voitures.value = r.data.voitures || []));
   http.get("/agences?page=1&limit=100").then((r) => (agences.value = r.data.data || []));
+  if (userStore.role !== "admin") return; // la liste des utilisateurs est reservee a l'admin
   http
     .get("/users?page=1&limit=100")
     .then((r) => (clients.value = r.data.data || []))

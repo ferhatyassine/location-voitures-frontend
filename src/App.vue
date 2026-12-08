@@ -1,13 +1,22 @@
 <script setup>
-import { RouterLink, RouterView } from "vue-router";
+import { RouterLink, RouterView, useRouter } from "vue-router";
+import { useUserStore } from "./stores/userStore";
+ 
+const userStore = useUserStore();
+const router = useRouter();
+ 
+function deconnecter() {
+  userStore.deconnexion();
+  router.push("/connexion");
+}
 </script>
-
+ 
 <template>
-  <header>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div class="container">
-        <RouterLink class="navbar-brand fw-bold" to="/">LocAuto</RouterLink>
-
+<header>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+<RouterLink class="navbar-brand fw-bold" to="/">LocAuto</RouterLink>
+ 
         <button
           class="navbar-toggler"
           type="button"
@@ -16,40 +25,48 @@ import { RouterLink, RouterView } from "vue-router";
           aria-controls="menuPrincipal"
           aria-expanded="false"
           aria-label="Ouvrir le menu"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
+>
+<span class="navbar-toggler-icon"></span>
+</button>
+ 
         <div class="collapse navbar-collapse" id="menuPrincipal">
-          <ul class="navbar-nav me-auto">
-            <li class="nav-item">
-              <RouterLink class="nav-link" to="/">Accueil</RouterLink>
-            </li>
-            <li class="nav-item">
-              <RouterLink class="nav-link" to="/agences">Agences</RouterLink>
-            </li>
-            <li class="nav-item">
-              <RouterLink class="nav-link" to="/locations">Locations</RouterLink>
-            </li>
-          </ul>
-          <div class="d-flex gap-2">
-            <button class="btn btn-outline-light" type="button">
-              Connexion
-            </button>
-          </div>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <RouterView />
-
-  <footer class="bg-dark text-light py-4 mt-5">
-    <div class="container d-flex flex-wrap justify-content-between gap-2">
-      <span class="fw-bold">LocAuto</span>
-      <span>Projet de conception web — La Cité</span>
-    </div>
-  </footer>
+<ul class="navbar-nav me-auto">
+<li class="nav-item">
+<RouterLink class="nav-link" to="/">Accueil</RouterLink>
+</li>
+<li class="nav-item">
+<RouterLink class="nav-link" to="/agences">Agences</RouterLink>
+</li>
+<li class="nav-item">
+<RouterLink class="nav-link" to="/locations">Locations</RouterLink>
+</li>
+</ul>
+ 
+          <!-- Connexion OU utilisateur connecté + Déconnexion -->
+<div class="d-flex align-items-center gap-2">
+<template v-if="userStore.estConnecte">
+<span class="text-light small">
+                {{ userStore.user?.prenom }} {{ userStore.user?.nom }} · {{ userStore.role }}
+</span>
+<button class="btn btn-outline-light" type="button" @click="deconnecter">
+                Déconnexion
+</button>
 </template>
-
+<RouterLink v-else class="btn btn-outline-light" to="/connexion">Connexion</RouterLink>
+</div>
+</div>
+</div>
+</nav>
+</header>
+ 
+  <RouterView />
+ 
+  <footer class="bg-dark text-light py-4 mt-5">
+<div class="container d-flex flex-wrap justify-content-between gap-2">
+<span class="fw-bold">LocAuto</span>
+<span>Projet de conception web — La Cité</span>
+</div>
+</footer>
+</template>
+ 
 <style scoped></style>
