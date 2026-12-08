@@ -70,6 +70,7 @@
 import { ref, onBeforeMount } from "vue";
 import { useRoute, useRouter, RouterLink } from "vue-router";
 import useAgences from "../../services/AgenceServices";
+import { validerAgence } from "../../services/validations";
 
 const { getAgenceById, updateAgence, uploadImageAgence } = useAgences();
 const route = useRoute();
@@ -105,6 +106,10 @@ onBeforeMount(() => {
 function submit() {
   erreurs.value = [];
   message.value = "";
+  // 1) validation cote client : on n'appelle pas l'API si le formulaire est invalide
+  erreurs.value = validerAgence(agence.value);
+  if (erreurs.value.length) return;
+  // 2) envoi a l'API (elle peut encore renvoyer ses propres erreurs)
   updateAgence(route.params.id, agence.value)
     .then(() => {
       router.push("/agences");

@@ -14,6 +14,7 @@ import { ref, onBeforeMount } from "vue";
 import { useRoute, useRouter, RouterLink } from "vue-router";
 import useLocations from "../../services/LocationServices";
 import LocationForm from "./LocationForm.vue";
+import { validerLocation } from "../../services/validations";
 
 const { getLocationById, updateLocation } = useLocations();
 const route = useRoute();
@@ -60,6 +61,10 @@ onBeforeMount(() => {
 function submit() {
   erreurs.value = [];
   message.value = "";
+  // 1) validation cote client
+  erreurs.value = validerLocation(location.value);
+  if (erreurs.value.length) return;
+  // 2) envoi a l'API
   updateLocation(route.params.id, sansChampsVides(location.value))
     .then(() => {
       router.push("/locations");
