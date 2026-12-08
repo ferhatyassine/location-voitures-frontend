@@ -12,13 +12,14 @@
 
 <script setup>
 import { ref } from "vue";
-import { useRouter, RouterLink } from "vue-router";
+import { useRoute, useRouter, RouterLink } from "vue-router";
 import useLocations from "../../services/LocationServices";
 import { useUserStore } from "../../stores/userStore";
 import LocationForm from "./LocationForm.vue";
 import { validerLocation } from "../../services/validations";
 
 const { addLocation } = useLocations();
+const route = useRoute();
 const router = useRouter();
 const userStore = useUserStore();
 // un client reserve pour lui-meme : son id est mis automatiquement
@@ -38,6 +39,15 @@ const location = ref({
   montant_total: "",
   frais_retard: "",
 });
+// venant de la recherche de l'accueil : /locations/ajouter?agence=1&retrait=2026-12-20&retour=2026-12-23
+// (meme agence pour le retrait et le retour ; heure par defaut : 10 h)
+if (route.query.agence) {
+  location.value.agenceRetraitId = Number(route.query.agence);
+  location.value.agenceRetourId = Number(route.query.agence);
+}
+if (route.query.retrait) location.value.date_retrait = `${route.query.retrait}T10:00`;
+if (route.query.retour) location.value.date_retour_prevue = `${route.query.retour}T10:00`;
+
 const erreurs = ref([]);
 const message = ref("");
 
