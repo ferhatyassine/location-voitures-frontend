@@ -1,9 +1,11 @@
 <script setup>
+import { computed } from "vue";
 import { RouterLink, RouterView, useRouter } from "vue-router";
 import { useUserStore } from "./stores/userStore";
  
 const userStore = useUserStore();
 const router = useRouter();
+const estPersonnel = computed(() => ["admin", "employe"].includes(userStore.role));
  
 function deconnecter() {
   userStore.deconnexion();
@@ -38,7 +40,9 @@ function deconnecter() {
 <RouterLink class="nav-link" to="/agences">Agences</RouterLink>
 </li>
 <li class="nav-item">
-<RouterLink class="nav-link" to="/locations">Locations</RouterLink>
+<!-- admin / employe : la liste ; client et visiteur : reserver -->
+<RouterLink v-if="estPersonnel" class="nav-link" to="/locations">Locations</RouterLink>
+<RouterLink v-else class="nav-link" to="/locations/ajouter">Réserver</RouterLink>
 </li>
 </ul>
  
@@ -69,4 +73,4 @@ function deconnecter() {
 </footer>
 </template>
  
-<style scoped></style>
+<style scoped></style>
