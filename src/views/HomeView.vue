@@ -1,4 +1,18 @@
-<script setup></script>
+<script setup>
+import { ref, onMounted } from "vue";
+import http from "../services/http";
+
+const voitures = ref([]);
+
+onMounted(async () => {
+  try {
+   const response = await http.get("/voitures");
+    voitures.value = response.data.voitures;
+  } catch (error) {
+    console.error(error);
+  }
+});
+</script>
 
 <template>
   <main>
@@ -58,9 +72,16 @@
 
     <!-- 3. Voitures disponibles (Laurent) -->
     <section class="container py-5">
-      <h2 class="fw-bold mb-3">Voitures disponibles</h2>
-      <p class="text-secondary">Bientôt : la liste des voitures depuis l'API.</p>
-    </section>
+  <h2 class="fw-bold mb-3">Voitures disponibles</h2>
+
+  <p>Nombre de voitures : {{ voitures.length }}</p>
+
+  <ul>
+    <li v-for="voiture in voitures" :key="voiture.id_voiture">
+      {{ voiture.modele }}
+    </li>
+  </ul>
+</section>
 
     <!-- 4. Comment ça marche -->
     <section class="container pb-5">
