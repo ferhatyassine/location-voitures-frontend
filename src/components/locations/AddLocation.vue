@@ -48,6 +48,9 @@ if (route.query.agence) {
 if (route.query.retrait) location.value.date_retrait = `${route.query.retrait}T10:00`;
 if (route.query.retour) location.value.date_retour_prevue = `${route.query.retour}T10:00`;
 
+// venant du bouton Réserver d'une carte : /locations/ajouter?voiture=12
+if (route.query.voiture) location.value.voitureId = Number(route.query.voiture);
+
 const erreurs = ref([]);
 const message = ref("");
 
