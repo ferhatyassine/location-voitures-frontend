@@ -58,6 +58,19 @@ const router = createRouter({
       name: "categorie-list",
       component: () => import("@/components/categories/CategorieList.vue"),
     },
+    
+    {
+      path: "/categories/ajouter",
+      name: "add-categorie",
+      component: () => import("@/components/categories/CategorieForm.vue"),
+      meta: { roles: ["admin"] },
+    },
+    {
+      path: "/categories/:id/edit",
+      name: "update-categorie",
+      component: () => import("@/components/categories/CategorieForm.vue"),
+      meta: { roles: ["admin"] },
+    },
 
     {
       path: "/locations/ajouter",
