@@ -2,6 +2,7 @@
 import { ref, onBeforeMount } from "vue";
 import { useRouter, RouterLink } from "vue-router";
 import useAgences from "../services/AgenceServices";
+import VoitureCatalogue from "../components/voitures/VoitureCatalogue.vue";
 
 const { getAllAgences } = useAgences();
 const router = useRouter();
@@ -140,9 +141,7 @@ function rechercher() {
     <!-- 3. Voitures disponibles (Laurent) -->
     <section id="voitures" class="container py-5">
       <h2 class="fw-bold mb-3">Voitures disponibles</h2>
-      <p class="text-secondary">
-        Bientôt : la liste des voitures depuis l'API.
-      </p>
+          <VoitureCatalogue />
     </section>
 
     <!-- 4. Comment ça marche -->
