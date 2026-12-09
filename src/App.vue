@@ -36,6 +36,11 @@ function deconnecter() {
 <li class="nav-item">
 <RouterLink class="nav-link" to="/">Accueil</RouterLink>
 </li>
+
+<li class="nav-item">
+<RouterLink class="nav-link" to="/categories">Catégories</RouterLink>
+</li>
+
 <li class="nav-item">
 <RouterLink class="nav-link" to="/agences">Agences</RouterLink>
 </li>
@@ -73,4 +78,4 @@ function deconnecter() {
 </footer>
 </template>
  
-<style scoped></style>
+<style scoped></style>

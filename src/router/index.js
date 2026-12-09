@@ -52,6 +52,13 @@ const router = createRouter({
       component: () => import("@/components/locations/LocationList.vue"),
       meta: { roles: ["admin", "employe"] },
     },
+        // Catégories (Laurent) : lecture publique, écriture admin
+    {
+      path: "/categories",
+      name: "categorie-list",
+      component: () => import("@/components/categories/CategorieList.vue"),
+    },
+
     {
       path: "/locations/ajouter",
       name: "add-location",
