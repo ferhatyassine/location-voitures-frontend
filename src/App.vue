@@ -36,6 +36,14 @@ function deconnecter() {
 <li class="nav-item">
 <RouterLink class="nav-link" to="/">Accueil</RouterLink>
 </li>
+
+<li class="nav-item">
+<RouterLink class="nav-link" to="/categories">Catégories</RouterLink>
+</li>
+<li v-if="userStore.role === 'admin'" class="nav-item">
+<RouterLink class="nav-link" to="/voitures">Voitures</RouterLink>
+</li>
+
 <li class="nav-item">
 <RouterLink class="nav-link" to="/agences">Agences</RouterLink>
 </li>
@@ -73,4 +81,4 @@ function deconnecter() {
 </footer>
 </template>
  
-<style scoped></style>
+<style scoped></style>

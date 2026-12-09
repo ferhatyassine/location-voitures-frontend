@@ -52,6 +52,46 @@ const router = createRouter({
       component: () => import("@/components/locations/LocationList.vue"),
       meta: { roles: ["admin", "employe"] },
     },
+       // Voitures (Laurent) : gestion réservée à l'admin
+    {
+      path: "/voitures",
+      name: "voiture-list",
+      component: () => import("@/components/voitures/VoitureList.vue"),
+      meta: { roles: ["admin"] },
+    },
+
+        {
+      path: "/voitures/ajouter",
+      name: "add-voiture",
+      component: () => import("@/components/voitures/VoitureForm.vue"),
+      meta: { roles: ["admin"] },
+    },
+    {
+      path: "/voitures/:id/edit",
+      name: "update-voiture",
+      component: () => import("@/components/voitures/VoitureForm.vue"),
+      meta: { roles: ["admin"] },
+    },
+    // Catégories (Laurent) : lecture publique, écriture admin
+    {
+      path: "/categories",
+      name: "categorie-list",
+      component: () => import("@/components/categories/CategorieList.vue"),
+    },
+    
+    {
+      path: "/categories/ajouter",
+      name: "add-categorie",
+      component: () => import("@/components/categories/CategorieForm.vue"),
+      meta: { roles: ["admin"] },
+    },
+    {
+      path: "/categories/:id/edit",
+      name: "update-categorie",
+      component: () => import("@/components/categories/CategorieForm.vue"),
+      meta: { roles: ["admin"] },
+    },
+
     {
       path: "/locations/ajouter",
       name: "add-location",
