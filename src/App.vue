@@ -55,6 +55,9 @@ function deconnecter() {
 <RouterLink v-if="estPersonnel" class="nav-link" to="/locations">Locations</RouterLink>
 <RouterLink v-else class="nav-link" to="/locations/ajouter">Réserver</RouterLink>
 </li>
+<li v-if="estPersonnel" class="nav-item">
+<RouterLink class="nav-link" to="/paiements">Paiements</RouterLink>
+</li>
 </ul>
  
           <!-- Connexion OU utilisateur connecté + Déconnexion -->

@@ -111,6 +111,25 @@ const router = createRouter({
       component: () => import("@/components/marques/MarqueForm.vue"),
       meta: { roles: ["admin"] },
     },
+        // Paiements (Dorcas) : réservés au personnel (admin, employe)
+    {
+      path: "/paiements",
+      name: "paiement-list",
+      component: () => import("@/components/paiements/PaiementList.vue"),
+      meta: { roles: ["admin", "employe"] },
+    },
+    {
+      path: "/paiements/ajouter",
+      name: "add-paiement",
+      component: () => import("@/components/paiements/PaiementForm.vue"),
+      meta: { roles: ["admin", "employe"] },
+    },
+    {
+      path: "/paiements/:id/edit",
+      name: "update-paiement",
+      component: () => import("@/components/paiements/PaiementForm.vue"),
+      meta: { roles: ["admin", "employe"] },
+    },
 
     {
       path: "/locations/ajouter",
