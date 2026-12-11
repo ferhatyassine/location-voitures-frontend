@@ -45,7 +45,7 @@
             </span>
             <RouterLink
               v-if="voiture.statut === 'disponible'"
-              to="/locations/ajouter"
+             :to="`/locations/ajouter?voiture=${voiture.id_voiture}`"
               class="btn btn-warning btn-sm"
               >Réserver</RouterLink
             >
