@@ -66,7 +66,7 @@ function rechercher() {
             <h1 class="display-5 fw-bold">
               Réservez la bonne voiture, dans l'agence la plus proche.
             </h1>
-            <p class="lead text-light-emphasis">
+            <p class="lead text-light opacity-75">
               Choisissez une voiture, une agence de retrait et une agence de
               retour, puis suivez vos locations en ligne.
             </p>
@@ -78,11 +78,11 @@ function rechercher() {
             </div>
           </div>
           <div class="col-12 col-lg-5">
-            <div
-              class="banniere-image rounded-3 d-flex align-items-center justify-content-center"
-            >
-              [Image libre de droits : voiture]
-            </div>
+            <img
+              src="/banniere-voiture.jpg"
+              alt="Voiture de location rouge sur une route de campagne"
+              class="banniere-image rounded-3 w-100 shadow"
+            />
           </div>
         </div>
       </div>
@@ -141,7 +141,7 @@ function rechercher() {
     <!-- 3. Voitures disponibles (Laurent) -->
     <section id="voitures" class="container py-5">
       <h2 class="fw-bold mb-3">Voitures disponibles</h2>
-          <VoitureCatalogue />
+      <VoitureCatalogue />
     </section>
 
     <!-- 4. Comment ça marche -->
@@ -183,9 +183,8 @@ function rechercher() {
 <style scoped>
 .banniere-image {
   height: 280px;
-  background: #2b3035;
-  border: 1px dashed #6c757d;
-  color: #adb5bd;
+  object-fit: cover;
+  object-position: center 70%; /* garde la voiture visible (elle est en bas de la photo) */
 }
 .recherche {
   margin-top: -2rem;

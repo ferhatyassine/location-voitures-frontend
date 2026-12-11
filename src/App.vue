@@ -1,12 +1,24 @@
 <script setup>
-import { computed } from "vue";
-import { RouterLink, RouterView, useRouter } from "vue-router";
+import { computed, watch } from "vue";
+import { RouterLink, RouterView, useRouter, useRoute } from "vue-router";
 import { useUserStore } from "./stores/userStore";
- 
+
 const userStore = useUserStore();
 const router = useRouter();
+const route = useRoute();
 const estPersonnel = computed(() => ["admin", "employe"].includes(userStore.role));
- 
+
+// sur téléphone : refermer le menu ☰ après chaque changement de page
+watch(
+  () => route.fullPath,
+  () => {
+    const menu = document.getElementById("menuPrincipal");
+    if (menu && menu.classList.contains("show")) {
+      document.querySelector('[data-bs-target="#menuPrincipal"]')?.click();
+    }
+  },
+);
+
 function deconnecter() {
   userStore.deconnexion();
   router.push("/connexion");
