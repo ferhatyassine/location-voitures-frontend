@@ -94,6 +94,12 @@ const router = createRouter({
 
     // Marques (Dorcas) : lecture publique, écriture admin
     {
+      path: "/marques",
+      name: "marque-list",
+      component: () => import("@/components/marques/MarqueList.vue"),
+    },
+
+    {
       path: "/marques/ajouter",
       name: "add-marque",
       component: () => import("@/components/marques/MarqueForm.vue"),
