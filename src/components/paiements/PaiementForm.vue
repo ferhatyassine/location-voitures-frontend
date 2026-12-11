@@ -13,7 +13,7 @@
           <select id="locationId" class="form-select" :class="{ 'is-invalid': erreur('locationId') }" v-model="paiement.locationId">
             <option value="">Choisir une location</option>
             <option v-for="l in locations" :key="idLocation(l)" :value="idLocation(l)">
-              Location n° {{ idLocation(l) }}
+                           {{ l.numero_contrat || "Location n° " + idLocation(l) }}{{ l.date_retrait ? " · " + new Date(l.date_retrait).toLocaleDateString("fr-CA") : "" }}
             </option>
           </select>
           <div class="invalid-feedback">{{ erreur("locationId") }}</div>

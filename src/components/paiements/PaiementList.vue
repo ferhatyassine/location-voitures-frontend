@@ -35,7 +35,7 @@
                 {{ libelle(paiement.statut) }}
               </span>
             </td>
-            <td>n° {{ paiement.locationId }}</td>
+            <td>{{ paiement.Location?.numero_contrat || "n° " + paiement.locationId }}</td>
             <td>
               <div class="d-flex flex-wrap gap-1">
                 <RouterLink :to="`/paiements/${paiement.id}/edit`" class="btn btn-primary btn-sm">
