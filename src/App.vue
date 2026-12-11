@@ -40,6 +40,9 @@ function deconnecter() {
 <li class="nav-item">
 <RouterLink class="nav-link" to="/categories">Catégories</RouterLink>
 </li>
+<li class="nav-item">
+<RouterLink class="nav-link" to="/marques">Marques</RouterLink>
+</li>
 <li v-if="userStore.role === 'admin'" class="nav-item">
 <RouterLink class="nav-link" to="/voitures">Voitures</RouterLink>
 </li>

@@ -92,6 +92,26 @@ const router = createRouter({
       meta: { roles: ["admin"] },
     },
 
+    // Marques (Dorcas) : lecture publique, écriture admin
+    {
+      path: "/marques",
+      name: "marque-list",
+      component: () => import("@/components/marques/MarqueList.vue"),
+    },
+
+    {
+      path: "/marques/ajouter",
+      name: "add-marque",
+      component: () => import("@/components/marques/MarqueForm.vue"),
+      meta: { roles: ["admin"] },
+    },
+    {
+      path: "/marques/:id/edit",
+      name: "update-marque",
+      component: () => import("@/components/marques/MarqueForm.vue"),
+      meta: { roles: ["admin"] },
+    },
+
     {
       path: "/locations/ajouter",
       name: "add-location",
