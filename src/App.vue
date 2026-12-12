@@ -74,6 +74,9 @@ function deconnecter() {
 <li v-if="estAdmin" class="nav-item">
 <RouterLink class="nav-link" to="/roles">Rôles</RouterLink>
 </li>
+<li v-if="estAdmin" class="nav-item">
+<RouterLink class="nav-link" to="/users">Utilisateurs</RouterLink>
+</li>
 </ul>
  
           <!-- Connexion OU utilisateur connecté + Déconnexion -->

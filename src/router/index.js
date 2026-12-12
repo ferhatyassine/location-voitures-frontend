@@ -46,6 +46,25 @@ const router = createRouter({
       component: () => import("@/components/roles/RoleDetails.vue"),
       meta: { roles: ["admin"] },
     },
+    // Utilisateurs (Delon) : admin
+    {
+      path: "/users",
+      name: "user-list",
+      component: () => import("@/components/users/UserList.vue"),
+      meta: { roles: ["admin"] },
+    },
+    {
+      path: "/users/:id/edit",
+      name: "update-user",
+      component: () => import("@/components/users/UpdateUser.vue"),
+      meta: { roles: ["admin"] },
+    },
+    {
+      path: "/users/:id/details",
+      name: "user-details",
+      component: () => import("@/components/users/UserDetails.vue"),
+      meta: { roles: ["admin"] },
+    },
     // Agences (Yassine) : lecture publique, écriture admin
     {
       path: "/agences",
