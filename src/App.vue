@@ -7,6 +7,7 @@ const userStore = useUserStore();
 const router = useRouter();
 const route = useRoute();
 const estPersonnel = computed(() => ["admin", "employe"].includes(userStore.role));
+const estAdmin = computed(() => userStore.role === "admin");
 
 // sur téléphone : refermer le menu ☰ après chaque changement de page
 watch(
@@ -69,6 +70,9 @@ function deconnecter() {
 </li>
 <li v-if="estPersonnel" class="nav-item">
 <RouterLink class="nav-link" to="/paiements">Paiements</RouterLink>
+</li>
+<li v-if="estAdmin" class="nav-item">
+<RouterLink class="nav-link" to="/roles">Rôles</RouterLink>
 </li>
 </ul>
  
