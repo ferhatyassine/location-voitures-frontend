@@ -22,6 +22,30 @@ const router = createRouter({
       name: "inscription",
       component: () => import("@/views/RegisterView.vue"),
     },
+    {
+      path: "/roles",
+      name: "role-list",
+      component: () => import("@/components/roles/RoleList.vue"),
+      meta: { roles: ["admin"] },
+    },
+    {
+      path: "/roles/ajouter",
+      name: "add-role",
+      component: () => import("@/components/roles/AddRole.vue"),
+      meta: { roles: ["admin"] },
+    },
+    {
+      path: "/roles/:id/edit",
+      name: "update-role",
+      component: () => import("@/components/roles/UpdateRole.vue"),
+      meta: { roles: ["admin"] },
+    },
+    {
+      path: "/roles/:id/details",
+      name: "role-details",
+      component: () => import("@/components/roles/RoleDetails.vue"),
+      meta: { roles: ["admin"] },
+    },
     // Agences (Yassine) : lecture publique, écriture admin
     {
       path: "/agences",
